@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Senathi | Private</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a0a0c;
+            --gold: #c5a059;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--midnight); color: #e0e0e0; font-family: 'Helvetica Neue', sans-serif; overflow: hidden; }
+
+        .film-grain {
+            position: fixed; inset: 0;
+            background: url('https://raw.githubusercontent.com/NathanGordon0624/film-grain-assets/main/grain.gif');
+            opacity: 0.05; pointer-events: none; z-index: 50;
+        }
+
+        #intro-screen {
+            position: fixed; inset: 0; background: black; z-index: 100;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1.5s ease;
+        }
+
+        .start-btn {
+            background: none; border: 1px solid var(--gold); color: var(--gold);
+            padding: 15px 40px; font-family: 'Playfair Display', serif;
+            letter-spacing: 5px; cursor: pointer;
+        }
+
+        #experience { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+
+        .section {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 20px;
+            scroll-snap-align: start;
+        }
+
+        .media-bg {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2; opacity: 0.4;
+            filter: contrast(110%) brightness(70%);
+        }
+
+        .gradient-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(10,10,12,1) 0%, rgba(22,10,29,0.3) 50%, rgba(10,10,12,1) 100%);
+            z-index: -1;
+        }
+
+        .quote-box {
+            max-width: 800px; opacity: 0; transform: translateY(30px);
+            transition: 1.5s all ease-out;
+        }
+
+        .quote-box.visible { opacity: 1; transform: translateY(0); }
+        .main-text { font-family: 'Playfair Display', serif; font-size: 2.5rem; line-height: 1.3; margin-bottom: 15px; }
+        .accent-text { font-family: 'Great Vibes', cursive; color: var(--gold); font-size: 1.8rem; }
+        .final-btn { margin-top: 30px; padding: 12px 40px; background: var(--gold); color: black; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+    <div id="intro-screen"><button class="start-btn" onclick="begin()">ENTER THE VIBE</button></div>
+    <audio id="player" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    
+    <div id="experience"></div>
+
+    <script>
+        // Filenames strictly mapped from your provided folder images
+        const mediaFiles = [
+            "nr1.gif", "nr2.gif", "nr3.gif", "nr4.gif", "nr5.gif", "nr6.gif", 
+            "nr7.gif", "nr8.gif", "nr9.gif", "nr10.gif", "nr11.gif", "nr12.gif",
+            "1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpg",
+            "Good Night Love GIF.gif",
+            "happy episode 2 GIF by On My Block.gif",
+            "happy episode 2 GIF by On My Block (1).gif",
+            "Miles Morales Marvel GIF by Sony Pictures Animation.gif",
+            "quvenzhané wallis annie GIF", // No extension in your screenshot
+            "Pantera rosa", // No extension in your screenshot
+            "selina kyle",   // No extension in your screenshot
+            "kacey musgraves butterflies GIF",
+            "Butterfly Hipster GIF",
+            "yu yu hakusho 90s GIF"
+        ];
+
+        const quotes = [
+            ["i saw you and i liked , honestly you really cool", ""],
+            ["give me a shakespearan quote im tryna make you smile", "Shall I compare thee to a summer’s day?"],
+            ["you represent grace in my world", ""],
+            ["I like the way you see the world", "It's rare."],
+            ["'In a world of prose, you are poetry.'", "- 90s Mood"],
+            ["Do you believe in souls finding each other?", ""],
+            ["'I love you as certain dark things are to be loved...'", "between the shadow and the soul."],
+            ["You have this energy that just calms the room.", ""],
+            ["Is it just me, or is the vibe different when we talk?", ""],
+            ["'Your soul is the whole world.'", "- Hermann Hesse"],
+            ["Late nights, deep thoughts, and you.", ""],
+            ["'I fell in love with her courage, her sincerity...'", ""],
+            ["You're like a song I could listen to on repeat.", ""],
+            ["Honestly? You're just special.", ""],
+            ["'Doubt thou the stars are fire; Doubt that the sun doth move...'", "But never doubt I love."],
+            ["I found peace in our conversations.", ""],
+            ["You're the kind of person people write songs about.", ""],
+            ["Aesthetic is one thing, but your soul? That's the real art.", ""],
+            ["'I would recognize you in total darkness.'", ""],
+            ["It's the way you carry yourself.", "Pure grace."],
+            ["You're my favorite 'what are you doing' text.", ""],
+            ["'Take me to the stars, I'll take you to the moon.'", "- Jodeci Vibes"],
+            ["No one else has your frequency.", ""],
+            ["I appreciate you. More than I say.", ""],
+            ["'You are the finest, loveliest person I have ever known.'", ""],
+            ["I just wanted to make you smile today.", ""],
+            ["Can we stay in this moment for a while?", ""],
+            ["You're the dream I didn't know I had.", ""],
+            ["Senathi...", "There's one more thing."],
+            ["Will you be my Valentine?", "No pressure, just vibes."]
+        ];
+
+        const container = document.getElementById('experience');
+
+        quotes.forEach((q, i) => {
+            const section = document.createElement('div');
+            section.className = 'section';
+            
+            const img = document.createElement('img');
+            img.className = 'media-bg';
+            const fileName = mediaFiles[i % mediaFiles.length];
+            img.src = encodeURI(fileName);
+
+            // AUTO-FIXER: If a file fails to load, try adding .gif or fallback to 1.jpeg
+            img.onerror = function() {
+                if (!this.src.includes('.gif')) {
+                    this.src = encodeURI(fileName + '.gif');
+                } else {
+                    this.src = '1.jpeg';
+                }
+            };
+            
+            const grad = document.createElement('div');
+            grad.className = 'gradient-overlay';
+            
+            const box = document.createElement('div');
+            box.className = 'quote-box';
+            box.innerHTML = `
+                <h1 class="main-text">${q[0]}</h1>
+                <p class="accent-text">${q[1]}</p>
+                ${i === 29 ? '<button class="final-btn" onclick="alert(\'Best decision ever.\')">Yes</button>' : ''}
+            `;
+
+            section.appendChild(img);
+            section.appendChild(grad);
+            section.appendChild(box);
+            container.appendChild(section);
+        });
+
+        function begin() {
+            document.getElementById('intro-screen').style.opacity = '0';
+            setTimeout(() => { document.getElementById('intro-screen').style.display = 'none'; }, 1500);
+            document.getElementById('player').play();
+            initObserver();
+        }
+
+        function initObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const box = entry.target.querySelector('.quote-box');
+                        if(box) box.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.section').forEach(s => observer.observe(s));
+        }
+
+        window.onload = initObserver;
+    </script>
+</body>
+</html>

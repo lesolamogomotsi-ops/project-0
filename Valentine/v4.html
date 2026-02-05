@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Senathi | 96' Vibe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a0a0c;
+            --gold: #c5a059;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--midnight); color: #f0f0f0; font-family: 'Helvetica Neue', sans-serif; overflow-x: hidden; }
+
+        /* 90s Film Grain */
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://raw.githubusercontent.com/NathanGordon0624/film-grain-assets/main/grain.gif');
+            opacity: 0.04; pointer-events: none; z-index: 50;
+        }
+
+        #intro-screen {
+            position: fixed; inset: 0; background: black; z-index: 100;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .start-btn {
+            background: none; border: 1px solid var(--gold); color: var(--gold);
+            padding: 15px 40px; font-family: 'Playfair Display', serif;
+            letter-spacing: 4px; cursor: pointer;
+        }
+
+        .section {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 20px;
+        }
+
+        .media-bg {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2; opacity: 0.4;
+            filter: contrast(110%) brightness(70%);
+        }
+
+        .dark-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(10,10,12,1) 0%, rgba(10,10,12,0.2) 50%, rgba(10,10,12,1) 100%);
+            z-index: -1;
+        }
+
+        .quote-box {
+            opacity: 0; transform: translateY(40px);
+            transition: 1.5s all ease-out;
+            max-width: 800px;
+        }
+
+        .quote-box.visible { opacity: 1; transform: translateY(0); }
+
+        .main-text { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 15px; }
+        .accent-text { font-family: 'Great Vibes', cursive; color: var(--gold); font-size: 2rem; }
+        
+        .final-btn {
+            margin-top: 30px; padding: 15px 40px;
+            background: var(--gold); color: black; border: none;
+            font-weight: bold; cursor: pointer; font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+
+    <div id="intro-screen">
+        <button class="start-btn" onclick="begin()">ENTER THE VIBE</button>
+    </div>
+
+    <audio id="player" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="experience"></div>
+
+    <script>
+        // EXACT filenames from your screenshots
+        const mediaFiles = [
+            "nr1.gif", "nr2.gif", "nr3.gif", "nr4.gif", "nr5.gif",
+            "nr6.gif", "nr7.gif", "nr8.gif", "nr9.gif", "nr10.gif",
+            "nr11.gif", "nr12.gif", "1.jpeg", "2.jpeg", "3.jpeg", 
+            "4.jpeg", "5.jpg", "Good Night Love GIF.gif",
+            "happy episode 2 GIF by On My Block.gif",
+            "happy episode 2 GIF by On My Block (1).gif",
+            "Miles Morales Marvel GIF by Sony Pictures Animation.gif",
+            "quvenzhané wallis annie GIF.gif", 
+            "Pantera rosa.gif", 
+            "selina kyle.gif",
+            "Yara Shahidi Love GIF by grown-ish.gif",
+            "Yara Shahidi Love GIF by grown-ish (1).gif",
+            "Yara Shahidi Love GIF by grown-ish (2).gif",
+            "Yara Shahidi Love GIF by grown-ish (3).gif",
+            "Yara Shahidi Love GIF by grown-ish (4).gif",
+            "Yara Shahidi Love GIF by grown-ish (5).gif"
+        ];
+
+        const quotes = [
+            ["i saw you and i liked , honestly you really cool", ""],
+            ["give me a shakespearan quote im tryna make you smile", "Shall I compare thee to a summer’s day?"],
+            ["you represent grace in my world", ""],
+            ["It's a Jodeci kind of night.", "Late night thoughts of you."],
+            ["'Your soul is the whole world.'", "- 90s Aesthetic"],
+            ["Honestly? You're just special.", ""],
+            ["'In a world of prose, you are poetry.'", ""],
+            ["I like the way you see things.", ""],
+            ["'I would recognize you in total darkness.'", ""],
+            ["Is it just me, or is the vibe different with you?", ""],
+            ["You're like a song I could listen to on repeat.", ""],
+            ["'Doubt thou the stars are fire...'", "But never doubt my intent."],
+            ["You have this energy that calms the room.", ""],
+            ["'I fell in love with her courage, her sincerity.'", ""],
+            ["Late nights, deep thoughts, and you.", ""],
+            ["You're the kind of person people write songs about.", ""],
+            ["Aesthetic is one thing, but your soul? Art.", ""],
+            ["It's the way you carry yourself.", "Pure grace."],
+            ["You're my favorite 'what are you doing' text.", ""],
+            ["No one else has your frequency.", ""],
+            ["'Take me to the stars, I'll take you to the moon.'", ""],
+            ["I appreciate you. More than I say.", ""],
+            ["'You are the finest person I have ever known.'", ""],
+            ["I just wanted to make you smile today.", ""],
+            ["Can we stay in this moment for a while?", ""],
+            ["You're the dream I didn't know I had.", ""],
+            ["I'm glad our paths crossed.", ""],
+            ["Everything feels a bit better when you're around.", ""],
+            ["Senathi...", "There's one more thing."],
+            ["Will you be my Valentine?", "No pressure, just vibes."]
+        ];
+
+        const container = document.getElementById('experience');
+
+        // Generate slides
+        quotes.forEach((q, i) => {
+            const section = document.createElement('div');
+            section.className = 'section';
+            
+            const img = document.createElement('img');
+            img.className = 'media-bg';
+            img.src = mediaFiles[i % mediaFiles.length];
+            img.onerror = function() { this.src = '1.jpeg'; }; // Fallback if name is still slightly off
+            
+            const grad = document.createElement('div');
+            grad.className = 'dark-overlay';
+            
+            const box = document.createElement('div');
+            box.className = 'quote-box';
+            box.innerHTML = `
+                <h1 class="main-text">${q[0]}</h1>
+                <p class="accent-text">${q[1]}</p>
+                ${i === 29 ? '<button class="final-btn" onclick="alert(\'Best choice ever.\')">YES</button>' : ''}
+            `;
+
+            section.appendChild(img);
+            section.appendChild(grad);
+            section.appendChild(box);
+            container.appendChild(section);
+        });
+
+        function begin() {
+            document.getElementById('intro-screen').style.opacity = '0';
+            setTimeout(() => { document.getElementById('intro-screen').style.display = 'none'; }, 1000);
+            document.getElementById('player').play();
+        }
+
+        // Initialize Observer AFTER creation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelector('.quote-box').classList.add('visible');
+                }
+            });
+        }, { threshold: 0.6 });
+
+        document.querySelectorAll('.section').forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>

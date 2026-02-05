@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE_VAULT_99</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050505; color: #eee; font-family: 'Special Elite', sans-serif; overflow: hidden; }
+        .syncopate { font-family: 'Syncopate', sans-serif; text-transform: uppercase; letter-spacing: -2px; }
+        
+        /* 90s Film Grain */
+        .grain::before {
+            content: "";
+            position: fixed; inset: 0;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05; pointer-events: none; z-index: 50;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .glitch-hover:hover { animation: glitch 0.2s infinite; }
+
+        .comic-panel {
+            border: 4px solid #fff;
+            box-shadow: 10px 10px 0px #000;
+            filter: grayscale(1) contrast(1.2);
+            transition: all 0.3s ease;
+        }
+        .comic-panel:hover { filter: grayscale(0) contrast(1); transform: scale(1.01); }
+
+        /* Custom Audio Slider Styles */
+        input[type="range"] { accent-color: #ff0000; }
+    </style>
+</head>
+<body x-data="gameHandler()" class="grain">
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <template x-if="gameState === 'title'">
+        <div class="h-screen w-full flex flex-col justify-center items-center p-6 text-center">
+            <h1 class="syncopate text-6xl md:text-9xl mb-4 glitch-hover">ISSUE #1</h1>
+            <p class="text-red-600 mb-8 tracking-widest uppercase">The Archive of Will</p>
+            <button @click="startGame()" class="border-2 border-white px-10 py-4 hover:bg-white hover:text-black transition-all text-xl">
+                INITIALIZE_SYSTEM
+            </button>
+        </div>
+    </template>
+
+    <template x-if="gameState === 'playing'">
+        <div class="h-screen w-full p-4 md:p-12 overflow-y-auto">
+            <div class="flex justify-between border-b border-zinc-800 pb-4 mb-8">
+                <div class="syncopate text-xl">PHASE: <span x-text="currentStep + 1"></span></div>
+                <div class="syncopate text-xl text-red-600">WILL: <span x-text="willpower"></span>%</div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 max-w-6xl mx-auto">
+                <div class="col-span-12 lg:col-span-7 grid grid-cols-2 gap-4">
+                    <div class="comic-panel col-span-2 h-64 overflow-hidden bg-zinc-900">
+                        <img :src="'pic1_' + currentStep + '.jpg'" class="w-full h-full object-cover" alt="">
+                    </div>
+                    <div class="comic-panel h-48 overflow-hidden bg-zinc-900">
+                        <img :src="'pic2_' + currentStep + '.jpg'" class="w-full h-full object-cover" alt="">
+                    </div>
+                    <div class="comic-panel h-48 overflow-hidden bg-zinc-900 translate-y-4">
+                        <img :src="'pic3_' + currentStep + '.jpg'" class="w-full h-full object-cover" alt="">
+                    </div>
+                </div>
+
+                <div class="col-span-12 lg:col-span-5 flex flex-col justify-center space-y-6">
+                    <div class="bg-white text-black p-8 -rotate-1 shadow-[15px_15px_0px_#8b0000]">
+                        <h2 class="syncopate text-2xl mb-4 border-b-4 border-black pb-2" x-text="questions[currentStep].title"></h2>
+                        <p class="text-lg leading-relaxed mb-6 italic" x-text="questions[currentStep].text"></p>
+                        
+                        <div class="space-y-3">
+                            <template x-for="(opt, index) in questions[currentStep].options">
+                                <button @click="nextStep(opt.power)" 
+                                    class="w-full text-left border-2 border-black p-3 hover:bg-black hover:text-white transition-all uppercase text-sm font-bold"
+                                    x-text="opt.label">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template x-if="gameState === 'final'">
+        <div class="h-screen w-full flex flex-col justify-center items-center p-8">
+            <div class="comic-panel w-full max-w-2xl h-80 mb-8 overflow-hidden">
+                <img src="final_boss.jpg" class="w-full h-full object-cover" alt="">
+            </div>
+            <h1 class="syncopate text-4xl md:text-6xl text-center mb-12">WILL YOU JOIN THE ALLIANCE?</h1>
+            
+            <div class="flex flex-col md:flex-row gap-8 relative">
+                <button @click="gameState = 'victory'" class="bg-red-600 text-white syncopate text-3xl px-12 py-6 hover:scale-110 transition-transform shadow-[10px_10px_0px_#fff]">
+                    YES
+                </button>
+                <button 
+                    @mouseover="moveNo" 
+                    @touchstart="moveNo"
+                    :style="noStyle"
+                    class="border-2 border-white px-10 py-4 syncopate text-xl absolute md:relative transition-all duration-75">
+                    NO
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template x-if="gameState === 'victory'">
+        <div class="h-screen w-full flex flex-col justify-center items-center text-center">
+            <h1 class="syncopate text-6xl md:text-9xl text-red-600 mb-4 animate-pulse">MISSION SUCCESS</h1>
+            <p class="text-2xl tracking-[1em] uppercase">See you in the next issue.</p>
+        </div>
+    </template>
+
+    <script>
+        function gameHandler() {
+            return {
+                gameState: 'title',
+                currentStep: 0,
+                willpower: 10,
+                noStyle: '',
+                questions: [
+                    {
+                        title: "The Encounter",
+                        text: "A figure emerges from the smoke of Sector 7. You’ve seen them in your dreams, or maybe a past life. They hold the key to the multiverse.",
+                        options: [
+                            { label: "Approach with caution", power: 15 },
+                            { label: "Trust your instinct", power: 25 }
+                        ]
+                    },
+                    {
+                        title: "The Riddle",
+                        text: "Doctor Doom offers a choice: Rule a world of stone, or burn in a world of fire. Which path leads to her?",
+                        options: [
+                            { label: "The path of fire", power: 20 },
+                            { label: "Create a third path", power: 30 }
+                        ]
+                    }
+                ],
+                startGame() {
+                    this.gameState = 'playing';
+                    document.getElementById('bgMusic').play();
+                },
+                nextStep(power) {
+                    this.willpower += power;
+                    if (this.currentStep < this.questions.length - 1) {
+                        this.currentStep++;
+                    } else {
+                        this.gameState = 'final';
+                    }
+                },
+                moveNo() {
+                    const x = Math.random() * (window.innerWidth - 100);
+                    const y = Math.random() * (window.innerHeight - 50);
+                    this.noStyle = `left: ${x}px; top: ${y}px; position: fixed; z-index: 100; background: black; color: white; border-color: red;`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

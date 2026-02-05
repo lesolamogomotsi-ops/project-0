@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Senathi 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --neon-purple: #bc13fe;
+            --bg-color: #050505;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(188, 19, 254, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.2) 0%, transparent 40%);
+        }
+
+        /* Scanline Effect */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 0 20px var(--neon-purple);
+            position: relative;
+        }
+
+        h1, h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+            margin-bottom: 1.5rem;
+        }
+
+        p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+        /* Images */
+        .img-box {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Buttons */
+        .btn-grid {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        button:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+        }
+
+        /* Sections */
+        .step { display: none; animation: fadeIn 0.8s ease; }
+        .step.active { display: block; }
+
+        /* The Runaway Button */
+        #noBtn {
+            position: absolute;
+            background: red;
+            border-color: red;
+            color: white;
+            box-shadow: 0 0 10px red;
+            transition: all 0.1s ease; /* Fast movement */
+        }
+        
+        #yesBtn {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-pink);
+            font-size: 1.5rem;
+            width: 100%;
+        }
+
+        /* Music Player Hidden */
+        #bg-music { display: none; }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .wrong-shake { animation: shake 0.5s; border-color: red; color: red; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .img-box { height: 200px; }
+            .btn-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src= "music.mp3.mp3"type="audio/mpeg">
+    </audio
+
+    <div class="container">
+        
+        <div id="step-0" class="step active">
+            <h1>Subject: Senathi <span style="color:var(--neon-pink)">Detected</span></h1>
+            <p>System Analysis: Beautiful. Smart. Peak.<br>Warning: Heart rate increasing...</p>
+            <p style="font-size: 0.8rem; opacity: 0.7;">(Turn up your volume 🔊)</p>
+            <button onclick="nextStep(1); playMusic()">Initialize Protocol &rarr;</button>
+        </div>
+
+        <div id="step-1" class="step">
+            <h2>Level 1: The Fuzzy Logic</h2>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop" alt="Cute Cat">
+            </div>
+            <p>I have whiskers but no beard. I judge you silently but love you loudly. What am I?</p>
+            <div class="btn-grid">
+                <button onclick="wrongAnswer(this)">A Dog</button>
+                <button onclick="nextStep(2)">A Cat (Obviously)</button>
+                <button onclick="wrongAnswer(this)">A Tiger</button>
+                <button onclick="wrongAnswer(this)">You?</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="step">
+            <h2>Level 2: The Sweet Spot</h2>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1000&auto=format&fit=crop" alt="Layered Cake">
+            </div>
+            <p>I have many layers (like your personality), I'm sweet, and I make every celebration better.</p>
+            <div class="btn-grid">
+                <button onclick="wrongAnswer(this)">An Onion</button>
+                <button onclick="wrongAnswer(this)">Pizza</button>
+                <button onclick="nextStep(3)">A Layered Cake</button>
+                <button onclick="wrongAnswer(this)">Shrek</button>
+            </div>
+        </div>
+
+        <div id="step-3" class="step">
+            <h1 style="color: var(--neon-pink); font-size: 2rem;">FINAL BOSS QUESTION</h1>
+            <div class="img-box" style="border-color: var(--neon-pink); box-shadow: 0 0 30px var(--neon-pink);">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop" alt="Romance">
+            </div>
+            <p>Senathi, you've beaten the game. But can you handle the prize?</p>
+            <h2>Will you be my Valentine?</h2>
+            
+            <div style="position: relative; height: 150px; margin-top: 20px;">
+                <button id="yesBtn" onclick="sheSaidYes()">YES! (Press Me)</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="step-4" class="step">
+            <h1 style="font-size: 3rem;">MISSION COMPLETE! 💘</h1>
+            <div class="img-box">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXg4ODZ4OGV4M3Y4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4/MDJ5dy5k4f5/giphy.gif" alt="Celebration">
+            </div>
+            <p>See you on the 14th, Senathi. <br> Prepare for cake. 🎂🐱</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Game Logic
+        function nextStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            // Show requested step
+            document.getElementById('step-' + stepNumber).classList.add('active');
+        }
+
+        function wrongAnswer(btn) {
+            btn.classList.add('wrong-shake');
+            btn.innerText = "NOPE ❌";
+            setTimeout(() => {
+                btn.classList.remove('wrong-shake');
+            }, 500);
+        }
+
+        // Music Logic
+        function playMusic() {
+            var audio = document.getElementById("bg-music");
+            audio.volume = 0.5;
+            audio.play().catch(error => {
+                console.log("Auto-play prevented by browser. User needs to interact first.");
+            });
+        }
+
+        // The Moving Button Logic
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            
+            // Make sure it doesn't go off screen
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.abs(x)}px`;
+            noBtn.style.top = `${Math.abs(y)}px`;
+        }
+
+        // Confetti Effect for "Yes"
+        function sheSaidYes() {
+            nextStep(4);
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ff00ff', '#00ffff', '#ffffff'];
+            
+            // Simple confetti particle creator
+            for(let i=0; i<100; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.zIndex = '9999';
+                conf.style.transition = 'top 3s ease-out, transform 3s ease';
+                document.body.appendChild(conf);
+
+                setTimeout(() => {
+                    conf.style.top = '110vh';
+                    conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                }, 10);
+            }
+        }
+    </script>
+</body>
+</html>

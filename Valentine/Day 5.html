@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Senathi 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+}
+
+audio {
+  display: none;
+}
+
+section {
+  padding: 80px 6vw;
+}
+
+h1, h2 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  background: linear-gradient(90deg, #ff6ec4, #7873f5, #00f2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.album {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.card:nth-child(even) {
+  animation-delay: 0.2s;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  font-size: 0.95rem;
+}
+
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.quote {
+  max-width: 700px;
+  margin: 60px auto;
+  text-align: center;
+  font-size: 1.4rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.final {
+  text-align: center;
+  padding: 120px 20px;
+  background: radial-gradient(circle at top, #ff6ec4, #302b63 60%);
+}
+
+button {
+  margin-top: 40px;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff6ec4, #7873f5);
+  color: #000;
+  box-shadow: 0 0 30px rgba(255,110,196,0.7);
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="exchange-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <h1>Senathi</h1>
+  <p>
+    This isn’t random.<br>
+    This is intention.<br>
+    A soft moment in a loud world.
+  </p>
+
+  <div class="album">
+    <div class="card">
+      <img src="Yara Shahidi Love GIF by grown-ish.gif">
+      <div class="caption">That feeling when connection feels easy.</div>
+    </div>
+
+    <div class="card">
+      <img src="happy episode 2 GIF by On My Block.gif">
+      <div class="caption">Laughing like the world paused for a second.</div>
+    </div>
+
+    <div class="card">
+      <img src="Yara Shahidi Love GIF by grown-ish (2).gif">
+      <div class="caption">Soft smiles. Real energy.</div>
+    </div>
+
+    <div class="card">
+      <img src="kacey musgraves butterflies GIF.gif">
+      <div class="caption">Butterflies don’t lie.</div>
+    </div>
+
+    <div class="card">
+      <img src="Butterfly Hipster GIF.gif">
+      <div class="caption">Moments you want to frame.</div>
+    </div>
+
+    <div class="card">
+      <img src="yu yu hakusho 90s GIF.gif">
+      <div class="caption">Old soul, real heart.</div>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  “Some people feel like a song you didn’t know you needed —
+  until it plays, and suddenly everything makes sense.”
+</div>
+
+<section class="final">
+  <h2>So let me ask you properly…</h2>
+  <h1>Senathi 💜</h1>
+  <p>
+    Would you like to go out with me<br>
+    and see where this story goes?
+  </p>
+
+  <button onclick="yes()">Yes ✨</button>
+</section>
+
+<script>
+function yes() {
+  document.body.innerHTML = `
+    <section style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle,#ff6ec4,#302b63);">
+      <h1>✨ I’m glad you said yes ✨</h1>
+      <p>This is the start of something intentional.</p>
+    </section>
+  `;
+}
+</script>
+
+</body>
+</html>
